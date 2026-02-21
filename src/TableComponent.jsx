@@ -1,7 +1,6 @@
 import { useContext, useState, useMemo } from "react";
 import { DataContext } from "./context/Context";
 
-const cloneData = (data) => JSON.parse(JSON.stringify(data));
 
 const findRow = (rows, id) => {
   for (const r of rows) {
@@ -74,7 +73,7 @@ const TableComponent = () => {
 
   const updateData = (id, { percent = null, absolute = null }) => {
     setRowData((prev) => {
-      const newData = cloneData(prev);
+      const newData = data(prev);
       const target = findRow(newData, id);
       if (!target) return prev;
 
